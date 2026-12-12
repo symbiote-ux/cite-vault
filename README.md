@@ -1,4 +1,4 @@
-# ViralLens — Chat With Your Documents
+# CiteVault — Chat With Your Documents
 
 Multi-tenant, citation-grounded RAG workspace built from scratch with TypeScript (**Next.js App Router + Tailwind CSS v4**, **Express**, and **Supabase Auth + PostgreSQL `pgvector`**).
 
@@ -9,7 +9,7 @@ Multi-tenant, citation-grounded RAG workspace built from scratch with TypeScript
 ### Prerequisites
 - **Node.js 20+** and **npm**
 - A **Supabase** project (with `pgvector` enabled)
-- A **Gemini API key** (`text-embedding-004` + `gemini-2.5-flash`)
+- A **Gemini API key** (`gemini-embedding-001` + `gemini-3.5-flash-lite`)
 
 ### 1. Apply the Supabase Migration
 Run [supabase/migrations/001_init.sql](supabase/migrations/001_init.sql) in your Supabase SQL Editor (or via `supabase db push`). This creates:
@@ -49,7 +49,7 @@ npm run typecheck && npm test
    - Supports `.pdf`, `.txt`, `.md`, and `.csv` up to 50 MB with sanitized filenames (`[^a-zA-Z0-9._-]`).
    - `.pdf` files are parsed page-by-page using `pdfjs-dist` with coordinate clustering to reconstruct Markdown tables and preserve `page_number`. Scanned/image-only PDFs with no extractable text fail fast with an explicit error.
    - Oversized tables (`.pdf` or `.csv`) are split by row batches while repeating the Markdown header row in every chunk.
-   - Bounded-concurrency (`2`) in-process worker generates `768`-dim Gemini `text-embedding-004` embeddings and a bounded discovery summary + 3 starter questions. On server boot, stale `processing` jobs reset to `pending`.
+   - Bounded-concurrency (`2`) in-process worker generates `768`-dim Gemini `gemini-embedding-001` embeddings and a bounded discovery summary + 3 starter questions. On server boot, stale `processing` jobs reset to `pending`.
    - Uploading a new version (`v2`) keeps `v1` active (`is_latest = true`) until `v2` reaches `ready` inside `activate_document_version(...)`. If `v2` fails, `v1` remains searchable.
 3. **Hybrid RAG & Grounded Citations:**
    - Queries run `match_document_chunks` using `FULL OUTER JOIN` Reciprocal Rank Fusion (RRF) over `pgvector` cosine similarity and Postgres `ts_rank` full-text search, strictly filtered to `user_id`, `is_latest = true`, and `status = 'ready'`.

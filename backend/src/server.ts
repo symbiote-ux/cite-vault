@@ -6,7 +6,7 @@ const env = getEnv();
 const app = createApp();
 
 app.listen(env.PORT, () => {
-  console.log(`ViralLens backend listening on http://localhost:${env.PORT}`);
+  console.log(`CiteVault backend listening on http://localhost:${env.PORT}`);
   void recoverStaleJobs().catch((err: unknown) => {
     console.error('Failed to recover stale ingestion jobs:', err);
   });

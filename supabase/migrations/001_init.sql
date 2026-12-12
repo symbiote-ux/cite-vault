@@ -1,4 +1,4 @@
--- ViralLens initial schema: pgvector, tables, indexes, RLS, Storage, and hybrid RRF RPC.
+-- CiteVault initial schema: pgvector, tables, indexes, RLS, Storage, and hybrid RRF RPC.
 
 CREATE EXTENSION IF NOT EXISTS vector;
 

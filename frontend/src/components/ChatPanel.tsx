@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   AlertCircle,
   BookOpen,
@@ -34,6 +34,11 @@ export function ChatPanel({
 }: ChatPanelProps) {
   const [input, setInput] = useState('');
   const [activeCitation, setActiveCitation] = useState<Citation | null>(null);
+  const bottomRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView?.({ behavior: 'smooth' });
+  }, [messages.length, sending]);
 
   async function handleSubmit(e: FormEvent): Promise<void> {
     e.preventDefault();
@@ -149,6 +154,15 @@ export function ChatPanel({
             );
           })
         )}
+        {sending && (
+          <div className="flex flex-col items-start">
+            <div className="max-w-[85%] rounded-2xl px-4 py-3 bg-card-inset border border-outline-variant text-xs text-on-surface-variant inline-flex items-center gap-2">
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-accent shrink-0" />
+              <span>Searching documents &amp; verifying citations...</span>
+            </div>
+          </div>
+        )}
+        <div ref={bottomRef} />
       </div>
 
       {activeCitation && (

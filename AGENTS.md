@@ -1,7 +1,7 @@
 # Project Agent & Development Guardrails
 
 ## Business Context
-- **Product:** ViralLens — Multi-tenant "Chat With Your Documents" web app built from scratch using RAG.
+- **Product:** CiteVault — Multi-tenant "Chat With Your Documents" web app built from scratch using RAG.
 - **Stack Constraint:** TypeScript throughout — Next.js + Tailwind CSS frontend, Express backend, **Supabase** (Auth + PostgreSQL + `pgvector`).
 - **Design System:** Light-mode Craft theme (`#f8f9fa` background, `#ffffff` cards, `#090a0c` ink, `#d92b21` accent), `Geist` / `Plus Jakarta Sans` / `Geist Mono` fonts, minimum `12px` text, and mobile-first responsive layout.
 - **Core Product Promises:**

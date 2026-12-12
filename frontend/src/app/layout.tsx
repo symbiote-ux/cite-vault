@@ -19,7 +19,7 @@ const heading = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'ViralLens — Chat With Your Documents',
+  title: 'CiteVault — Chat With Your Documents',
   description:
     'Multi-tenant document intelligence with grounded citations, version control, and table-aware PDF search.',
 };

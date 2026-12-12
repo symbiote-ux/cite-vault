@@ -46,7 +46,7 @@ export function AuthGate() {
           </div>
           <div>
             <h1 className="font-serif text-xl font-semibold tracking-tight text-foreground">
-              ViralLens
+              CiteVault
             </h1>
             <p className="text-xs text-on-surface-variant">
               Private, citation-backed document Q&amp;A

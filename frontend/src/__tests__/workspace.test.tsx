@@ -137,4 +137,31 @@ describe('Milestone 6: Frontend Auth, Document Discovery & Grounded Citations', 
     fireEvent.click(screen.getByRole('button', { name: 'How many PTO days are provided?' }));
     expect(onAskSuggested).toHaveBeenCalledWith('How many PTO days are provided?', 'd1');
   });
+
+  it('ChatPanel shows thinking indicator while AI is generating an answer', () => {
+    render(
+      <ChatPanel
+        sessions={[{ id: 's1', title: 'Pricing', created_at: '', updated_at: '' }]}
+        activeSessionId="s1"
+        messages={[
+          {
+            id: 'm0',
+            session_id: 's1',
+            role: 'user',
+            content: 'What is the Enterprise price?',
+            citations: null,
+            created_at: new Date().toISOString(),
+          },
+        ]}
+        sending={true}
+        onSelectSession={vi.fn()}
+        onCreateSession={vi.fn()}
+        onDeleteSession={vi.fn()}
+        onSendMessage={vi.fn()}
+      />,
+    );
+
+    expect(screen.getByText('What is the Enterprise price?')).toBeInTheDocument();
+    expect(screen.getByText('Searching documents & verifying citations...')).toBeInTheDocument();
+  });
 });

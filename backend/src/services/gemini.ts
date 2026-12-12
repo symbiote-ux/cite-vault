@@ -4,11 +4,25 @@ import { getEnv } from '../config/env';
 let aiClient: GoogleGenAI | undefined;
 
 function getAiClient(): GoogleGenAI {
+  if (aiClient) return aiClient;
   const env = getEnv();
-  if (!env.GEMINI_API_KEY) {
-    throw new Error('GEMINI_API_KEY is required for embeddings and summarization');
+
+  if (env.GOOGLE_GENAI_USE_VERTEXAI === 'true') {
+    if (!env.GOOGLE_CLOUD_PROJECT) {
+      throw new Error('GOOGLE_CLOUD_PROJECT is required when GOOGLE_GENAI_USE_VERTEXAI=true');
+    }
+    return (aiClient = new GoogleGenAI({
+      vertexai: true,
+      project: env.GOOGLE_CLOUD_PROJECT,
+      location: env.GOOGLE_CLOUD_LOCATION,
+    }));
   }
-  return (aiClient ??= new GoogleGenAI({ apiKey: env.GEMINI_API_KEY }));
+
+  const apiKey = env.GEMINI_API_KEY || env.GOOGLE_AGENT_PLATFORM_API_KEY;
+  if (!apiKey) {
+    throw new Error('GEMINI_API_KEY or GOOGLE_GENAI_USE_VERTEXAI=true is required');
+  }
+  return (aiClient = new GoogleGenAI({ apiKey }));
 }
 
 export interface DocumentSummary {

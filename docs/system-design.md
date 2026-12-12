@@ -62,7 +62,7 @@ Express Backend (Single TypeScript Process)
   - **PDF (`.pdf`):** `pdfjs-dist` coordinate-based line/column reconstruction into Markdown tables + `page_number` metadata. Oversized tables are split by row batches while repeating the Markdown header row in each chunk. Scanned/image-only PDFs with no extractable text fail fast with a clear `error_message` (`"No extractable text found; scanned PDFs are not supported"`).
   - **Plain Text & Markdown (`.txt`, `.md`):** UTF-8 normalized extraction preserving Markdown headings (`section_heading`) and paragraph boundaries (`page_number = 1`, `chunk_type = 'text'`, with inline Markdown tables in `.md` preserved as `chunk_type = 'table'`).
   - **CSV (`.csv`):** Parsed into structured Markdown tables (`chunk_type = 'table'`) and split by row batches with the header row repeated in every chunk (`page_number = 1`).
-- **LLM & Embeddings:** Gemini (`text-embedding-004` at `768` dimensions + Gemini chat model) called directly via `@google/genai` with `temperature = 0`, strict JSON citation schema, bounded sampling (first N pages + section headings/table titles) for long-PDF summaries, and confidence/similarity threshold abstention.
+- **LLM & Embeddings:** Gemini (`gemini-embedding-001` at `768` dimensions + Gemini chat model) called directly via `@google/genai` with `temperature = 0`, strict JSON citation schema, bounded sampling (first N pages + section headings/table titles) for long-PDF summaries, and confidence/similarity threshold abstention.
 
 ---
 
@@ -132,7 +132,7 @@ For each milestone below, follow a strict loop:
 ### 5.2 Repo Layout
 
 ```text
-viral-lens/
+citevault/
 ├── AGENTS.md                 # Project business context & security guardrails
 ├── CLAUDE.md                 # Claude Code / AI setup reference (mirrors AGENTS.md)
 ├── package.json              # Root one-command startup (`npm run dev`, `npm test`)

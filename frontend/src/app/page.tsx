@@ -59,7 +59,16 @@ export default function HomePage() {
   }, []);
 
   useEffect(() => {
-    if (!token) return;
+    if (!token) {
+      setDocuments([]);
+      setSelectedDocId(null);
+      setSelectedDetails(null);
+      setChatSessions([]);
+      setActiveSessionId(null);
+      setMessages([]);
+      setError(null);
+      return;
+    }
     void (async () => {
       try {
         const [docs, sess] = await Promise.all([
@@ -68,9 +77,7 @@ export default function HomePage() {
         ]);
         setDocuments(docs);
         setChatSessions(sess);
-        if (sess.length > 0) {
-          setActiveSessionId(sess[0].id);
-        }
+        setActiveSessionId(sess[0]?.id ?? null);
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Failed to load workspace');
       }
@@ -118,7 +125,7 @@ export default function HomePage() {
   if (!authReady) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background text-sm text-on-surface-variant">
-        Loading ViralLens...
+        Loading CiteVault...
       </div>
     );
   }
@@ -172,6 +179,16 @@ export default function HomePage() {
   async function handleSendMessage(question: string, documentIds?: string[]): Promise<void> {
     if (!token) return;
     setError(null);
+    const optimisticId = `optimistic-${Date.now()}`;
+    const optimisticMsg: ChatMessage = {
+      id: optimisticId,
+      session_id: activeSessionId ?? 'pending',
+      role: 'user',
+      content: question,
+      citations: null,
+      created_at: new Date().toISOString(),
+    };
+    setMessages((prev) => [...prev, optimisticMsg]);
     setSending(true);
     try {
       let sid = activeSessionId;
@@ -182,10 +199,15 @@ export default function HomePage() {
         setActiveSessionId(sid);
       }
       const res = await sendChatMessage(token, sid, question, documentIds);
-      setMessages((prev) => [...prev, res.userMessage, res.assistantMessage]);
+      setMessages((prev) => [
+        ...prev.filter((m) => m.id !== optimisticId),
+        res.userMessage,
+        res.assistantMessage,
+      ]);
       const refreshed = await fetchChatSessions(token);
       setChatSessions(refreshed);
     } catch (err) {
+      setMessages((prev) => prev.filter((m) => m.id !== optimisticId));
       setError(err instanceof Error ? err.message : 'Failed to send question');
     } finally {
       setSending(false);
@@ -199,7 +221,7 @@ export default function HomePage() {
           <div className="h-8 w-8 rounded-lg bg-char text-white flex items-center justify-center">
             <FileText className="h-4 w-4" />
           </div>
-          <span className="font-serif text-base font-semibold text-foreground">ViralLens</span>
+          <span className="font-serif text-base font-semibold text-foreground">CiteVault</span>
         </div>
 
         <div className="flex items-center gap-3">
