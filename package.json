@@ -1,0 +1,12 @@
+{
+  "name": "viral-lens",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "dev": "bash -c \"trap 'kill 0' EXIT; npm --prefix backend run dev & npm --prefix frontend run dev & wait\"",
+    "typecheck": "npm --prefix backend run typecheck && npm --prefix frontend run typecheck",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build"
+  }
+}
