@@ -13,3 +13,11 @@ function getClient(role: 'admin' | 'anon'): SupabaseClient {
 
 export const getSupabaseAdmin = (): SupabaseClient => getClient('admin');
 export const getSupabaseAnon = (): SupabaseClient => getClient('anon');
+
+export function createUserSupabaseClient(token: string): SupabaseClient {
+  const env = getEnv();
+  return createClient(env.SUPABASE_URL, env.SUPABASE_ANON_KEY, {
+    global: { headers: { Authorization: `Bearer ${token}` } },
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}

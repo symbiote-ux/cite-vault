@@ -13,6 +13,7 @@ vi.mock('../lib/supabase', () => ({
   getSupabaseAnon: () => ({
     auth: { getUser: mockGetUser },
   }),
+  createUserSupabaseClient: () => ({}),
   getSupabaseAdmin: () => ({
     from: () => ({
       select: () => ({

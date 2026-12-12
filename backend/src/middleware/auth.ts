@@ -5,6 +5,7 @@ import { getSupabaseAnon } from '../lib/supabase';
 export interface AuthenticatedUser {
   id: string;
   email: string | null;
+  token: string;
 }
 
 declare global {
@@ -37,6 +38,7 @@ export async function requireAuth(
     req.user = {
       id: data.user.id,
       email: data.user.email ?? null,
+      token,
     };
     next();
   } catch {
