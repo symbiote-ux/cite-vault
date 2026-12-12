@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f8f9fa;
+  --foreground: #090a0c;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-display: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-heading), var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-card: #ffffff;
+  --color-card-inset: #f4f5f7;
+  --color-moon-2: #f1f2f4;
+  --color-char: #090a0c;
+  --color-char-2: #16171b;
+  --color-accent: #d92b21;
+  --color-on-accent: #ffffff;
+
+  --color-on-surface-variant: #525866;
+  --color-outline-variant: #e2e8f0;
+  --color-error: #ae2e24;
+  --color-error-container: #ffedeb;
+  --color-success: #216e4e;
+  --color-success-container: #dcfff1;
+  --color-warning: #a54800;
+  --color-warning-container: #fff7d6;
+
+  --shadow-ambient: 0px 4px 15px rgba(9, 10, 12, 0.04);
+}
+
+body {
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+button,
+[role="button"] {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
